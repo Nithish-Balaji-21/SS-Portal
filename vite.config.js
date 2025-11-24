@@ -14,4 +14,7 @@ export default defineConfig({
     port: 5173,
     strictPort: false,
   },
+  define: {
+    'process.env.VITE_API_URL': JSON.stringify(process.env.VITE_API_URL || 'https://scholorship-application-portal.onrender.com/api')
+  }
 })
