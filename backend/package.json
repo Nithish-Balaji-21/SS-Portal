@@ -5,6 +5,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
+    "build": "echo 'Build complete'",
     "dev": "nodemon server.js",
     "seed": "node src/seed/seedData.js",
     "clear:scholarships": "node src/seed/clearScholarships.js",
