@@ -8,6 +8,8 @@ export default defineConfig({
     postcss: './postcss.config.js',
   },
   server: {
+    allowedHosts: [
+'scholorship-application-portal-frontend.onrender.com'],
     host: '0.0.0.0', // Listen on all network interfaces
     port: 5173,
     strictPort: false,
