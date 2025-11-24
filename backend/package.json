@@ -1,7 +1,7 @@
 {
-  "name": "buddy4study-backend",
+  "name": "scholorship-backend",
   "version": "1.0.0",
-  "description": "Backend for Buddy4Study scholarship platform",
+  "description": "Backend for scholarship platform",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
