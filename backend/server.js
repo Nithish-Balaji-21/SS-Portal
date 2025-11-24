@@ -36,7 +36,7 @@ app.use(cors({
     'http://localhost:5174',
     'http://10.185.173.7:5173', // Network IP access
     /^http:\/\/192\.168\.\d+\.\d+:5173$/, // Local network range
-    /^http:\/\/10\.\d+\.\d+\.\d+:5173$/ // Network IP range
+    /^http:\/\/10\.\d+\.\d+\.\d+:5173$/ ,// Network IP range
      'https://scholorship-portal.onrender.com', // Production frontend
     'https://scholorship-application-portal.onrender.com' 
   ],
