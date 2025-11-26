@@ -82,6 +82,16 @@ app.use('/uploads', express.static(path.join(__dirname, 'src', 'uploads'), {
   }
 }));
 
+// Root route - health check for basic access
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Scholarship Application Portal API',
+    version: '1.0.0',
+    timestamp: new Date().toISOString()
+  });
+});
+
 // API Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/scholarships', scholarshipRoutes);
