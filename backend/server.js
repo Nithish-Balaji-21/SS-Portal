@@ -8,6 +8,20 @@ const path = require('path');
 // Load environment variables
 dotenv.config();
 
+// Validate required environment variables
+const requiredEnvVars = ['MONGODB_URI', 'JWT_SECRET'];
+const missingEnvVars = requiredEnvVars.filter(envVar => !process.env[envVar]);
+
+if (missingEnvVars.length > 0) {
+  console.warn(`⚠️  Warning: Missing environment variables: ${missingEnvVars.join(', ')}`);
+  console.warn('Some features may not work properly');
+}
+
+// Set defaults
+if (!process.env.NODE_ENV) process.env.NODE_ENV = 'development';
+if (!process.env.PORT) process.env.PORT = 5000;
+if (!process.env.FRONTEND_URL) process.env.FRONTEND_URL = 'http://localhost:5173';
+
 // Import database connection
 const connectDB = require('./src/config/db');
 
@@ -23,10 +37,13 @@ const adminRoutes = require('./src/routes/admin');
 // Import middleware
 const errorHandler = require('./src/middleware/errorHandler');
 
-// Connect to database
-connectDB();
-
 const app = express();
+
+// Connect to database (async, won't block route setup)
+connectDB().catch(error => {
+  console.error('Failed to connect to database:', error);
+  // Continue anyway - API can still respond
+});
 
 // CORS configuration - MUST come before other middleware
 app.use(cors({
@@ -114,7 +131,18 @@ app.get('/api/health', (req, res) => {
 app.use('/api/*', (req, res) => {
   res.status(404).json({
     success: false,
-    message: 'API endpoint not found'
+    message: 'API endpoint not found',
+    path: req.path,
+    method: req.method
+  });
+});
+
+// Catch-all 404 for any other routes
+app.use((req, res) => {
+  res.status(404).json({
+    success: false,
+    message: 'Route not found',
+    path: req.path
   });
 });
 
