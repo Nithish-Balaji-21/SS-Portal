@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { Mail, ArrowLeft } from 'lucide-react';
-import axios from 'axios';
+import apiService from '../services/api';
 
 const ForgotPassword = () => {
   const [isLoading, setIsLoading] = useState(false);
@@ -21,10 +21,7 @@ const ForgotPassword = () => {
   const onSubmit = async (data) => {
     try {
       setIsLoading(true);
-      const response = await axios.post(
-        'http://localhost:5001/api/auth/forgot-password',
-        { email: data.email }
-      );
+      const response = await apiService.forgotPassword(data.email);
 
       if (response.data.success) {
         setEmailSent(true);
