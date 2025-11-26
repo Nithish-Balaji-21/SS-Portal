@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { useForm } from 'react-hook-form';
 import { toast } from 'react-hot-toast';
 import { Eye, EyeOff, Lock, CheckCircle } from 'lucide-react';
-import apiService from '../services/api';
+import axios from 'axios';
 
 const ResetPassword = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -106,7 +106,10 @@ const ResetPassword = () => {
   const onSubmit = async (data) => {
     try {
       setIsLoading(true);
-      const response = await apiService.resetPassword(token, data.password);
+      const response = await axios.put(
+        `http://localhost:5001/api/auth/reset-password/${token}`,
+        { password: data.password }
+      );
 
       if (response.data.success) {
         setResetSuccess(true);
